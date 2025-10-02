@@ -9,7 +9,7 @@ const FormSubmissionSchema = new mongoose.Schema({
     lowercase: true,
     match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
   },
-  City: { type: String, required: true, trim: true },
+  Location: { type: String, required: true, trim: true },
   EarlyAccess: { type: Boolean, default: false },
   FirstInvites: { type: Boolean, default: false },
   Updates: { type: Boolean, default: false },

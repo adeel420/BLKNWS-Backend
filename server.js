@@ -32,13 +32,20 @@ app.use(express.urlencoded({ extended: true }));
 // Submit form and save to Mongo + Brevo
 app.post("/api/submit-form", async (req, res) => {
   try {
-    const { Name, Email, City, EarlyAccess, FirstInvites, Updates, Policy } =
-      req.body;
+    const {
+      Name,
+      Email,
+      Location,
+      EarlyAccess,
+      FirstInvites,
+      Updates,
+      Policy,
+    } = req.body;
 
-    if (!Name || !Email || !City) {
+    if (!Name || !Email || !Location) {
       return res.status(400).json({
         success: false,
-        message: "Name, Email, and City are required.",
+        message: "Name, Email, and Location are required.",
       });
     }
 
@@ -46,7 +53,7 @@ app.post("/api/submit-form", async (req, res) => {
     const newSubmission = new FormSubmission({
       Name,
       Email,
-      City,
+      Location,
       EarlyAccess: EarlyAccess ?? true,
       FirstInvites: FirstInvites ?? true,
       Updates: Updates ?? true,
@@ -66,7 +73,7 @@ app.post("/api/submit-form", async (req, res) => {
         email: Email,
         attributes: {
           NAME: Name,
-          CITY: City,
+          LOCATION: Location,
           EARLYACCESS: EarlyAccess,
           FIRSTINVITES: FirstInvites,
           UPDATES: Updates,
